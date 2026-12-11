@@ -3,3 +3,5 @@ node_modules
 src/clone
 assets-src
 .angular
+public/images
+docs/troca-cliente/inventario.md
