@@ -46,3 +46,4 @@ Thumbs.db
 
 # Site de referência (só estudo, conteúdo de terceiros, não versionar)
 /src/clone/
+.env*
