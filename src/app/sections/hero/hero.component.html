@@ -1,0 +1,58 @@
+<section id="inicio" class="hero theme-light" aria-labelledby="hero-title" appBgShift="light" data-parallax-wrap>
+  <div class="hero__inner container">
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title" appReveal="fade" [revealHero]="true" data-hero-reveal>
+        Dentista e ortodontia em Salvador
+      </h1>
+
+      <p class="hero__slogan display" appReveal="chars" [revealHero]="true" [revealDelay]="0.1" data-hero-reveal>
+        Transformando autoestima através do <em>sorriso.</em>
+      </p>
+
+      <p class="hero__lead lead" appReveal="lines" [revealHero]="true" [revealDelay]="0.8" data-hero-reveal>
+        {{ id }}
+      </p>
+
+      <div class="hero__actions" appReveal="fade" [revealHero]="true" [revealDelay]="1" data-hero-reveal>
+        <a class="btn" [href]="booking.href" target="_blank" rel="noopener" appMagnetic>
+          Agende sua avaliação
+          <app-icon name="arrow-up-right" />
+          <span class="visually-hidden">(abre em nova aba)</span>
+        </a>
+        <a class="btn btn--ghost" href="/#sobre" (click)="go($event, 'sobre')">Conheça a Drª. Rebeca</a>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <svg
+        class="hero__arch-line"
+        viewBox="0 0 400 500"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        appDrawSvg
+        [drawHero]="true"
+        [drawDelay]="0.5"
+        data-hero-reveal
+      >
+        <path d="M1 500V200a199 199 0 0 1 398 0v300" vector-effect="non-scaling-stroke" />
+      </svg>
+      <div class="hero__arch">
+        <div class="hero__photo" appImageZoom zoomTrigger=".hero" [zoomTo]="1.1">
+          <img
+            ngSrc="hero"
+            fill
+            priority
+            sizes="(min-width: 992px) 42vw, (min-width: 768px) 60vw, 92vw"
+            alt="Drª. Rebeca Pontes sorrindo, de blazer branco"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="/#sobre" (click)="go($event, 'sobre')">
+    <span class="hero__scroll-label">Role</span>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+    <span class="visually-hidden">para conhecer a Drª. Rebeca</span>
+  </a>
+</section>

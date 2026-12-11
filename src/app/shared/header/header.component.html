@@ -1,0 +1,78 @@
+<header
+  class="site-header"
+  [class.is-dark]="dark()"
+  [class.is-scrolled]="scrolled() && !menuOpen()"
+  [class.is-open]="menuOpen()"
+>
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="/#inicio" (click)="go($event, 'inicio')">
+      <app-logo />
+      <span class="visually-hidden">— voltar ao início</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Principal">
+      <ul role="list">
+        @for (item of site.nav; track item.id) {
+          <li>
+            <a class="link" [href]="'/#' + item.id" (click)="go($event, item.id)">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <a
+      class="btn site-header__cta"
+      [class.btn--ghost]="!dark()"
+      [class.btn--ghost-light]="dark()"
+      [href]="booking.href"
+      target="_blank"
+      rel="noopener"
+      appMagnetic
+    >
+      Agendar avaliação
+      <span class="visually-hidden">(abre em nova aba)</span>
+    </a>
+
+    <button
+      #menuToggle
+      class="site-header__toggle"
+      type="button"
+      aria-controls="menu-mobile"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggle()"
+    >
+      <span class="site-header__toggle-label">{{ menuOpen() ? 'Fechar' : 'Menu' }}</span>
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div
+    #menu
+    id="menu-mobile"
+    class="menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+    [class.is-open]="menuOpen()"
+    [attr.inert]="menuOpen() ? null : ''"
+  >
+    <nav class="menu__inner" aria-label="Menu principal">
+      <ul role="list" class="menu__list">
+        @for (item of nav; track item.id; let i = $index) {
+          <li [style.--i]="i">
+            <a [href]="'/#' + item.id" (click)="go($event, item.id)">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+      <div class="menu__foot" [style.--i]="nav.length">
+        <a class="btn btn--light" [href]="booking.href" target="_blank" rel="noopener">
+          Agendar avaliação <span class="visually-hidden">(abre em nova aba)</span>
+        </a>
+        <a class="menu__social link" [href]="site.contact.instagram.url" target="_blank" rel="noopener">
+          <app-icon name="instagram" /> {{ site.contact.instagram.handle }}
+          <span class="visually-hidden">(abre em nova aba)</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>

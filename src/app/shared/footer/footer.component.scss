@@ -1,0 +1,72 @@
+@use 'mixins' as *;
+
+.footer {
+  --color-line: color-mix(in srgb, var(--color-on-dark) 25%, transparent);
+  --color-focus: var(--color-accent-light);
+  padding-block: var(--space-xl) var(--space-l);
+  background: var(--color-brand-darker);
+  color: var(--color-on-dark);
+
+  .label {
+    color: var(--color-accent-light);
+    margin-bottom: var(--space-s);
+  }
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--space-l);
+  padding-bottom: var(--space-xl);
+
+  @include from($bp-md) {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+.footer__logo {
+  margin-bottom: var(--space-m);
+}
+
+.footer__slogan {
+  max-width: 18ch;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  line-height: 1.1;
+
+  em {
+    color: var(--color-accent-light);
+  }
+}
+
+address {
+  font-style: normal;
+  margin-bottom: var(--space-2xs);
+}
+
+.footer__list {
+  display: grid;
+
+  .link {
+    gap: 0.6rem;
+    word-break: break-word;
+  }
+}
+
+.footer__legal {
+  display: grid;
+  gap: var(--space-s);
+  padding-top: var(--space-m);
+  font-size: var(--fs-small);
+
+  @include from($bp-lg) {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.footer__id {
+  font-weight: 500;
+}
+
+.footer__meta {
+  color: color-mix(in srgb, var(--color-on-dark) 80%, transparent);
+}

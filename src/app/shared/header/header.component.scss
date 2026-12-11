@@ -1,0 +1,225 @@
+@use 'mixins' as *;
+
+:host {
+  display: contents;
+}
+
+.site-header {
+  --fg: var(--color-brand);
+  --bg: color-mix(in srgb, var(--color-bg) 86%, transparent);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  color: var(--fg);
+  transition: color var(--dur-m) var(--ease-out);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    transition: opacity var(--dur-m) var(--ease-out), background-color var(--dur-m) var(--ease-out);
+  }
+
+  &.is-scrolled::before {
+    opacity: 1;
+  }
+
+  &.is-dark {
+    --fg: var(--color-on-dark);
+    --bg: color-mix(in srgb, var(--color-brand-deep) 88%, transparent);
+    --color-focus: var(--color-accent-light);
+  }
+
+  &.is-open {
+    --fg: var(--color-on-dark);
+    --color-focus: var(--color-accent-light);
+  }
+}
+
+.site-header__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  width: min(100% - 2 * var(--gutter), 100rem);
+  height: var(--header-h);
+  margin-inline: auto;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin-right: auto;
+  text-decoration: none;
+  color: inherit;
+}
+
+.site-header__nav {
+  display: none;
+
+  ul {
+    display: flex;
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  a {
+    @include label;
+    font-size: 0.6875rem;
+    color: inherit;
+  }
+
+  @include from($bp-lg) {
+    display: block;
+  }
+}
+
+.site-header__cta {
+  display: none;
+  min-height: 2.75rem;
+  padding-inline: 1.4em;
+  font-size: 0.6875rem;
+
+  @include from($bp-md) {
+    display: inline-flex;
+  }
+}
+
+.site-header__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+
+  @include from($bp-lg) {
+    display: none;
+  }
+}
+
+.site-header__toggle-label {
+  @include label;
+  font-size: 0.6875rem;
+  color: inherit;
+}
+
+.burger {
+  position: relative;
+  display: block;
+  width: 1.75rem;
+  height: 0.6rem;
+
+  i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--dur-m) var(--ease-in-out);
+
+    &:first-child {
+      top: 0;
+    }
+    &:last-child {
+      bottom: 0;
+    }
+  }
+
+  .is-open & i:first-child {
+    transform: translateY(0.28rem) rotate(-45deg);
+  }
+  .is-open & i:last-child {
+    transform: translateY(-0.28rem) rotate(45deg);
+  }
+}
+
+// ---------- Menu mobile ----------
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-l);
+  background: var(--color-brand-deep);
+  color: var(--color-on-dark);
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path var(--dur-m) var(--ease-in-out),
+    visibility 0s linear var(--dur-m);
+  overflow-y: auto;
+
+  &.is-open {
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+    transition:
+      clip-path var(--dur-l) var(--ease-in-out),
+      visibility 0s;
+  }
+
+  @include from($bp-lg) {
+    display: none;
+  }
+}
+
+.menu__inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-l);
+}
+
+.menu__list {
+  display: grid;
+  gap: 0.25rem;
+
+  a {
+    display: inline-block;
+    padding-block: 0.2rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 9vw, 3.5rem);
+    line-height: 1.1;
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.menu__list li,
+.menu__foot {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity var(--dur-s) var(--ease-in),
+    transform var(--dur-s) var(--ease-in);
+
+  .is-open & {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-l) var(--ease-out) calc(0.35s + var(--i, 0) * 0.06s),
+      transform var(--dur-l) var(--ease-out) calc(0.35s + var(--i, 0) * 0.06s);
+  }
+}
+
+.menu__foot {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-m);
+}
+
+.menu__social {
+  gap: 0.6rem;
+  font-size: var(--fs-small);
+}

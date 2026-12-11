@@ -1,0 +1,52 @@
+// Design tokens — Drª. Rebeca Pontes
+// Cores neutras provisórias até a escolha da paleta (docs/paletas.html).
+:root {
+  --color-brand: #4a4a4a;
+  --color-brand-deep: #3a3a3a;
+  --color-brand-darker: #262626;
+  --color-bg: #ffffff;
+  --color-tint: #f2f2f2;
+  --color-tint-strong: #e2e2e2;
+  --color-ink: #222222;
+  --color-muted: #5c5c5c;
+  --color-accent: #a8a8a8;
+  --color-accent-light: #d8d8d8;
+  --color-on-dark: #ffffff;
+  --color-line: color-mix(in srgb, var(--color-brand) 28%, transparent);
+  --color-focus: var(--color-brand);
+
+  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  --fs-body: 1.0625rem; // 17px
+  --fs-small: 0.9375rem;
+  --fs-label: 0.75rem;
+  --fs-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  --fs-h2: clamp(2.375rem, 1.6rem + 3.6vw, 4.75rem);
+  --fs-display: clamp(3.25rem, 1.8rem + 7.4vw, 9.5rem);
+
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: clamp(3rem, 2rem + 4vw, 6rem);
+  --space-section: clamp(5.5rem, 3.5rem + 8vw, 11rem);
+
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --container: 82rem;
+  --radius-s: 0.5rem;
+  --radius-m: 1.25rem;
+  --radius-arch: 999px 999px 0 0;
+  --header-h: 4.5rem;
+
+  // Curvas do clone (mesmos valores do CustomEase)
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-in-out: cubic-bezier(0.75, 0, 0.25, 1);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-dive: cubic-bezier(0.6, 0, 0, 1);
+  --dur-s: 0.4s;
+  --dur-m: 0.8s;
+  --dur-l: 1.2s;
+}

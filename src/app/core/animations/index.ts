@@ -1,0 +1,12 @@
+export { ScrollAnimationService } from './scroll-animation.service';
+export type { AnimationApi, SectionTheme } from './scroll-animation.service';
+export { RevealDirective } from './reveal.directive';
+export type { RevealType } from './reveal.directive';
+export { ParallaxDirective } from './parallax.directive';
+export { ImageZoomDirective } from './image-zoom.directive';
+export { HorizontalScrollDirective } from './horizontal-scroll.directive';
+export { BgShiftDirective } from './bg-shift.directive';
+export { MagneticDirective } from './magnetic.directive';
+export { DrawSvgDirective } from './draw-svg.directive';
+export { useAnimation } from './use-animation';
+export { DUR, STAGGER, DESKTOP_QUERY } from './motion';

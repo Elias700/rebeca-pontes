@@ -1,0 +1,143 @@
+<section id="contato" class="contact section theme-tint" aria-labelledby="contato-title" appBgShift="light">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <h2 id="contato-title" appReveal="chars">Agende sua <em>avaliação</em></h2>
+      <p class="lead" appReveal="lines">
+        Conte um pouco sobre você e o melhor horário para conversarmos. Retornamos assim que possível.
+      </p>
+
+      <ul role="list" class="contact__channels" appReveal="fade">
+        @if (whatsapp.number) {
+          <li>
+            <a class="link" [href]="booking.href" target="_blank" rel="noopener">
+              <app-icon name="whatsapp" /> {{ whatsapp.display || 'WhatsApp' }}
+              <span class="visually-hidden">(WhatsApp, abre em nova aba)</span>
+            </a>
+          </li>
+        }
+        <li>
+          <a class="link" [href]="site.contact.instagram.dm" target="_blank" rel="noopener">
+            <app-icon name="instagram" /> {{ site.contact.instagram.handle }}
+            <span class="visually-hidden">(mensagem direta no Instagram, abre em nova aba)</span>
+          </a>
+        </li>
+        @if (site.contact.email) {
+          <li>
+            <a class="link" [href]="'mailto:' + site.contact.email"><app-icon name="mail" /> {{ site.contact.email }}</a>
+          </li>
+        }
+        <li class="contact__addr">
+          <app-icon name="pin" />
+          <span>{{ site.address.oneLine }}</span>
+        </li>
+      </ul>
+
+      <p class="contact__id" appReveal="fade">{{ id }}</p>
+    </div>
+
+    <form class="contact-form" novalidate [formGroup]="form" (ngSubmit)="submit()" appReveal="fade" [revealDelay]="0.15">
+      <div class="field" [class.has-error]="invalid('name')">
+        <label for="cf-name">Nome</label>
+        <input
+          id="cf-name"
+          type="text"
+          formControlName="name"
+          autocomplete="name"
+          placeholder="Seu nome completo"
+          [attr.aria-invalid]="invalid('name')"
+          [attr.aria-describedby]="invalid('name') ? 'cf-name-err' : null"
+          required
+        />
+        @if (invalid('name')) {
+          <p class="field__error" id="cf-name-err">Informe seu nome.</p>
+        }
+      </div>
+
+      <div class="field" [class.has-error]="invalid('phone')">
+        <label for="cf-phone">Telefone / WhatsApp</label>
+        <input
+          id="cf-phone"
+          type="tel"
+          inputmode="tel"
+          formControlName="phone"
+          autocomplete="tel"
+          placeholder="(71) 9 0000-0000"
+          [attr.aria-invalid]="invalid('phone')"
+          [attr.aria-describedby]="invalid('phone') ? 'cf-phone-err' : null"
+          required
+        />
+        @if (invalid('phone')) {
+          <p class="field__error" id="cf-phone-err">Informe um telefone com DDD (somente números, espaços, parênteses ou hífen).</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="cf-treatment">Tratamento de interesse <span class="field__opt">(opcional)</span></label>
+        @if (treatments.length) {
+          <select id="cf-treatment" formControlName="treatment">
+            <option value="">Ainda não sei / avaliação</option>
+            @for (t of treatments; track t) {
+              <option [value]="t">{{ t }}</option>
+            }
+          </select>
+        } @else {
+          <input id="cf-treatment" type="text" formControlName="treatment" placeholder="Ex.: avaliação, limpeza…" />
+        }
+      </div>
+
+      <fieldset class="field field--radios">
+        <legend>Melhor horário</legend>
+        <div class="radios">
+          @for (p of periods; track p) {
+            <label class="radio">
+              <input type="radio" formControlName="period" [value]="p" />
+              <span>{{ p }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <div class="field field--check" [class.has-error]="invalid('consent')">
+        <label class="check">
+          <input
+            type="checkbox"
+            formControlName="consent"
+            [attr.aria-invalid]="invalid('consent')"
+            [attr.aria-describedby]="invalid('consent') ? 'cf-consent-err cf-consent-help' : 'cf-consent-help'"
+            required
+          />
+          <span>
+            Autorizo o uso dos meus dados apenas para retorno do contato, conforme a
+            <a routerLink="/politica-de-privacidade">Política de privacidade</a>.
+          </span>
+        </label>
+        <p class="field__help" id="cf-consent-help">Não envie informações sobre sua saúde por aqui.</p>
+        @if (invalid('consent')) {
+          <p class="field__error" id="cf-consent-err">É preciso autorizar o uso dos dados para enviarmos o contato.</p>
+        }
+      </div>
+
+      <button class="btn contact-form__submit" type="submit" appMagnetic>
+        {{ whatsapp.number ? 'Enviar pelo WhatsApp' : 'Enviar pelo Instagram' }}
+        <app-icon name="arrow" />
+      </button>
+
+      <p class="contact-form__status" role="status" aria-live="polite">
+        @switch (status()) {
+          @case ('whatsapp') {
+            Abrimos o WhatsApp com a sua mensagem pronta. É só enviar.
+          }
+          @case ('copied') {
+            Copiamos a sua mensagem e abrimos o Instagram. É só colar na conversa e enviar.
+          }
+          @case ('manual') {
+            Abrimos o Instagram. Copie a mensagem abaixo e cole na conversa.
+          }
+        }
+      </p>
+      @if (status() === 'manual') {
+        <p class="contact-form__message">{{ message() }}</p>
+      }
+    </form>
+  </div>
+</section>

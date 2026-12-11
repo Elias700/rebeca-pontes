@@ -1,0 +1,307 @@
+@use 'tokens';
+@use 'reset';
+@use 'typography';
+@use 'mixins' as *;
+
+// ---------- Layout ----------
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.theme-light {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.theme-tint {
+  background-color: var(--color-tint);
+  color: var(--color-ink);
+}
+
+.theme-dark {
+  --color-line: color-mix(in srgb, var(--color-on-dark) 30%, transparent);
+  --color-focus: var(--color-accent-light);
+  background-color: var(--color-brand-deep);
+  color: var(--color-on-dark);
+
+  .label {
+    color: var(--color-accent-light);
+  }
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 48rem;
+  margin-bottom: var(--space-xl);
+
+  &--center {
+    margin-inline: auto;
+    text-align: center;
+    justify-items: center;
+  }
+
+  h2 em {
+    color: var(--color-brand);
+
+    .theme-dark & {
+      color: var(--color-accent-light);
+    }
+  }
+}
+
+.rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--color-line);
+}
+
+// ---------- Botões e links ----------
+.btn {
+  --btn-bg: var(--color-brand);
+  --btn-fg: var(--color-on-dark);
+  --btn-fill: var(--color-brand-darker);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 3.25rem;
+  padding: 0.85em 1.9em;
+  border: 1px solid var(--btn-bg);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow: hidden;
+  transition: color var(--dur-m) var(--ease-out), border-color var(--dur-m) var(--ease-out);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-fill);
+    border-radius: inherit;
+    transform: translateY(101%);
+    transition: transform var(--dur-m) var(--ease-out);
+  }
+
+  @include hover {
+    &::before {
+      transform: translateY(0);
+    }
+  }
+
+  &:focus-visible::before {
+    transform: translateY(0);
+  }
+
+  svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+  }
+
+  &--ghost {
+    --btn-fg: var(--color-brand);
+    --btn-fill: var(--color-brand);
+    background: transparent;
+
+    @include hover {
+      color: var(--color-on-dark);
+    }
+    &:focus-visible {
+      color: var(--color-on-dark);
+    }
+  }
+
+  &--light {
+    --btn-bg: var(--color-on-dark);
+    --btn-fg: var(--color-brand-deep);
+    --btn-fill: var(--color-tint);
+  }
+
+  &--ghost-light {
+    --btn-bg: var(--color-on-dark);
+    --btn-fg: var(--color-on-dark);
+    --btn-fill: var(--color-on-dark);
+    background: transparent;
+
+    @include hover {
+      color: var(--color-brand-deep);
+    }
+    &:focus-visible {
+      color: var(--color-brand-deep);
+    }
+  }
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.55rem;
+    height: 1px;
+    background: currentColor;
+    transform-origin: right center;
+    transform: scaleX(0);
+    transition: transform var(--dur-m) var(--ease-out);
+  }
+
+  @include hover {
+    &::after {
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+  }
+
+  &--underlined::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  &--underlined {
+    @include hover {
+      &::after {
+        transform-origin: right center;
+        transform: scaleX(0);
+      }
+    }
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--color-brand-deep);
+  color: var(--color-on-dark);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--dur-s) var(--ease-out);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+// ---------- Animações: estados controlados por JS ----------
+// .js-anim é adicionada por script inline no <head> (só sem reduced-motion).
+// Sem JS o conteúdo do SSR fica visível normalmente.
+.split-char,
+.split-word {
+  display: inline-block;
+  will-change: auto;
+}
+
+.js-anim:not(.anim-ready) [data-hero-reveal] {
+  opacity: 0;
+  animation: hero-failsafe 0.6s var(--ease-out) 2.6s forwards;
+}
+
+@keyframes hero-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+// ---------- Intro (loader): CSS puro, ≤1,1s, 1× por sessão ----------
+.intro {
+  display: none;
+}
+
+.has-intro .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  background: var(--color-tint);
+  color: var(--color-brand);
+  pointer-events: none;
+  clip-path: inset(0 0 0 0 round 0 0 0 0);
+  animation: intro-lift 0.55s var(--ease-dive) 0.55s forwards;
+}
+
+.has-intro .intro__logo {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.2rem + 4vw, 3.75rem);
+  line-height: 1.2;
+  clip-path: inset(100% 0 0 0);
+  animation: intro-logo 0.6s var(--ease-in-out) 0.05s forwards;
+}
+
+@keyframes intro-logo {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes intro-lift {
+  to {
+    clip-path: inset(0 0 100% 0 round 0 0 50% 50%);
+    visibility: hidden;
+  }
+}
+
+@include reduced-motion {
+  .has-intro .intro {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+// Scroll travado (menu aberto)
+html.is-locked {
+  overflow: hidden;
+
+  body {
+    padding-right: var(--scrollbar-width, 0);
+  }
+}
